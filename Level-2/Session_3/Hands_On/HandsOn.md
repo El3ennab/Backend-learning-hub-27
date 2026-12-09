@@ -1,24 +1,39 @@
-# Hands-On: NestJS Middleware, Guards, Interceptors, Pipes & Filters
+# **Hands-On: NestJS Middleware, Guards, Interceptors, Pipes & Filters**
 
-## Exercise 1: Middleware
+## **Exercise 1: Middleware**
 
-- Generate `LoggingMiddleware`.
-- Log request method, URL, and execution time.
-- Apply it to all routes.
+**Objective:** Create a middleware that logs request information.
 
-## Exercise 2: Guard
+- Create `src/common/middlewares/logging.middleware.ts`.
+- Create a `LoggingMiddleware` class with the `@Injectable()` decorator.
+- Implement the `NestMiddleware` interface and its `use()` method.
+- Log the request method, URL, and execution time.
+- Ensure the request can continue after the middleware.
 
-- Generate `ApiKeyGuard`.
-- Read the `x-api-key` header.
-- Allow only `secret-123`.
-- Apply it to `POST /tasks` and `DELETE /tasks/:id`.
-- Verify missing/wrong key returns `403`.
+## **Exercise 2: Guard**
 
+**Objective:** Create a guard that validates an API key.
 
-## Exercise 3: Pipe
+- Create `src/common/guards/api-key.guard.ts`.
+- Create an `ApiKeyGuard` class with the `@Injectable()` decorator.
+- Implement the `CanActivate` interface and its `canActivate()` method.
+- Access the HTTP request using `ExecutionContext` and read the `x-api-key` header.
+- Allow only `secret-123` and reject missing or incorrect keys.
 
-- Generate `ParseIdPipe`.
-- Validate UUID values.
-- Invalid UUID: throw `BadRequestException` with `"Invalid UUID format"`.
-- Apply it to `GET /tasks/:id` and `DELETE /tasks/:id`.
-- Verify `abc` returns `400`, while a valid ID like `1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed` returns `200`.
+## **Exercise 3: Pipe**
+
+**Objective:** Create a custom pipe that validates UUID values.
+
+- Create `src/common/pipes/parse-id.pipe.ts`.
+- Create a `ParseIdPipe` class with the `@Injectable()` decorator.
+- Implement the `PipeTransform` interface and its `transform()` method.
+- Validate the received value using `isUUID` from `class-validator`.
+- Throw `BadRequestException` with `"Invalid UUID format"` if the value is invalid.
+- Return the original value if it is valid.
+
+**Sample values:**
+
+- Invalid UUID: `abc`
+- Valid UUID: `1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed`
+
+**Note:** Only create and implement the required classes. No controllers, services, endpoints, or registration are required at this stage.
