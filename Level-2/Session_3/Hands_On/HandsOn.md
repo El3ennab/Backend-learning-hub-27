@@ -7,7 +7,7 @@
 - Create `src/common/middlewares/logging.middleware.ts`.
 - Create a `LoggingMiddleware` class with the `@Injectable()` decorator.
 - Implement the `NestMiddleware` interface and its `use()` method.
-- Log the request method, URL, and execution time.
+- Log the request method and URL.
 - Ensure the request can continue after the middleware.
 
 ## **Exercise 2: Guard**
@@ -17,7 +17,7 @@
 - Create `src/common/guards/api-key.guard.ts`.
 - Create an `ApiKeyGuard` class with the `@Injectable()` decorator.
 - Implement the `CanActivate` interface and its `canActivate()` method.
-- Access the HTTP request using `ExecutionContext` and read the `x-api-key` header.
+- Access the HTTP request using `context.switchToHttp().getRequest()` and read the `x-api-key` header.
 - Allow only `secret-123` and reject missing or incorrect keys.
 
 ## **Exercise 3: Pipe**
